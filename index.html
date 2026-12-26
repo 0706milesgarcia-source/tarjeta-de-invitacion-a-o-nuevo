@@ -1,0 +1,1077 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una noche en familia | Año Nuevo 2027</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --gold: #e8c77a;
+  --gold-light: #ffe8a8;
+  --white: #fff9ed;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 50% 20%, #24345c 0%, transparent 40%),
+    linear-gradient(135deg, #050817, #101b39 55%, #070b19);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white 50%, transparent 100%),
+    radial-gradient(1px 1px at 70% 20%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 80% 70%, #ffe5a0 50%, transparent 100%),
+    radial-gradient(1px 1px at 35% 80%, white 50%, transparent 100%),
+    radial-gradient(2px 2px at 90% 40%, white 50%, transparent 100%);
+  background-size: 230px 230px;
+  opacity: .65;
+  animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: .85; }
+}
+
+.glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #d7a94a;
+  filter: blur(130px);
+  opacity: .12;
+  pointer-events: none;
+}
+
+.glow.one {
+  top: 10%;
+  left: -150px;
+}
+
+.glow.two {
+  bottom: 0;
+  right: -150px;
+}
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.screen {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* SOBRE */
+
+.envelope-container {
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.small-title {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  letter-spacing: 4px;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 190px;
+  margin: 0 auto 35px;
+  background: #b58b42;
+  border-radius: 5px;
+  box-shadow: 0 15px 45px #0009;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #c59b50;
+  border-radius: 5px;
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-bottom: 110px solid #d9b56e;
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 140px solid transparent;
+  border-right: 140px solid transparent;
+  border-top: 115px solid #f0d18d;
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 4;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.letter {
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  width: 240px;
+  height: 155px;
+  background: #fff8e8;
+  color: #9a7433;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  transition: transform 1s ease .3s;
+  z-index: 2;
+}
+
+.envelope.open .letter {
+  transform: translateY(-105px);
+}
+
+.letter span {
+  font-family: 'Cinzel', serif;
+  font-size: 19px;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 75px;
+  left: calc(50% - 23px);
+  width: 46px;
+  height: 46px;
+  background: #8c2528;
+  border: 2px solid #e6c87f;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffe8a8;
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.open-text {
+  color: #fff2cf;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.gold-button {
+  border: 1px solid var(--gold);
+  background: linear-gradient(135deg, #b88b3e, #e8c77a);
+  color: #17101a;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-weight: 600;
+  transition: .3s;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.gold-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #d5ad5a55;
+}
+
+/* LIBRO */
+
+.book {
+  width: min(720px, 100%);
+  min-height: 590px;
+  background: linear-gradient(145deg, #172344ee, #0b1228f5);
+  border: 1px solid #d8b76b88;
+  border-radius: 18px;
+  box-shadow: 0 20px 70px #0009, inset 0 0 35px #d8b76b0c;
+  padding: 35px 30px 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.book::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid #d8b76b33;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: appear .6s ease;
+  padding: 15px 5px 25px;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  font-family: 'Cinzel', serif;
+  font-weight: 500;
+}
+
+.page h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  line-height: 1.3;
+  color: var(--gold-light);
+  margin-bottom: 20px;
+}
+
+.page h2 {
+  font-size: clamp(25px, 6vw, 36px);
+  color: var(--gold-light);
+  line-height: 1.4;
+  margin-bottom: 22px;
+}
+
+.page h3 {
+  font-size: 18px;
+  color: var(--gold);
+  margin-top: 20px;
+}
+
+.page p {
+  font-size: 14px;
+  line-height: 2;
+  color: #f6f0e5;
+  max-width: 510px;
+  margin: 8px auto;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 28px;
+  margin: 10px 0 20px;
+  letter-spacing: 8px;
+}
+
+.big-icon {
+  font-size: 48px;
+  margin: 10px 0 20px;
+  filter: drop-shadow(0 0 12px #e8c77a55);
+}
+
+.highlight {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+.info-card {
+  width: min(470px, 100%);
+  border: 1px solid #d8b76b66;
+  border-radius: 13px;
+  padding: 18px;
+  margin: 12px auto;
+  background: #ffffff08;
+}
+
+.info-card p {
+  margin: 5px 0;
+}
+
+.info-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.countdown {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.time-box {
+  border: 1px solid #d8b76b88;
+  border-radius: 10px;
+  min-width: 72px;
+  padding: 12px 8px;
+  background: #ffffff08;
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 25px;
+  color: var(--gold-light);
+}
+
+.time-box span {
+  font-size: 10px;
+  color: #d8c9a7;
+  letter-spacing: 1px;
+}
+
+/* BOTONES DE WHATSAPP */
+
+.whatsapp-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.whatsapp-button {
+  display: block;
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d8b76b;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #b88b3e, #e8c77a);
+  color: #17101a;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.whatsapp-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px #d5ad5a55;
+}
+
+/* NAVEGACIÓN */
+
+.navigation {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #d8b76b44;
+  padding-top: 18px;
+}
+
+.nav-button {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid #d8b76b88;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 12px;
+  transition: .3s;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: #d8b76b22;
+}
+
+.nav-button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #d7c69e;
+  text-align: center;
+}
+
+.progress {
+  height: 3px;
+  width: 100%;
+  background: #ffffff15;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 12.5%;
+  background: linear-gradient(90deg, #b88b3e, #ffe8a8);
+  transition: width .4s;
+}
+
+.music-button {
+  position: fixed;
+  z-index: 5;
+  top: 15px;
+  right: 15px;
+  border: 1px solid #d8b76b88;
+  background: #111a33dd;
+  color: var(--gold-light);
+  border-radius: 30px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #d9c99f;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 18px;
+}
+
+@media (max-width: 520px) {
+  .book {
+    min-height: 620px;
+    padding: 28px 20px 20px;
+  }
+
+  .page p {
+    font-size: 13px;
+  }
+
+  .nav-button {
+    padding: 10px 13px;
+  }
+
+  .envelope {
+    transform: scale(.9);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<canvas id="fireworks"></canvas>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+  ♫ Activar música
+</button>
+
+<!-- PORTADA CON SOBRE -->
+
+<section class="screen" id="intro">
+  <div class="envelope-container">
+    <div class="small-title">UNA INVITACIÓN ESPECIAL</div>
+
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-back"></div>
+      <div class="letter">
+        <span>Para nuestra familia</span>
+        <div style="font-size:25px;margin-top:10px">✦</div>
+      </div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-front"></div>
+      <div class="seal">✦</div>
+    </div>
+
+    <p class="open-text">Una noche especial nos espera...</p>
+
+    <button class="gold-button" onclick="openInvitation()">
+      Abrir invitación
+    </button>
+  </div>
+</section>
+
+<!-- INVITACIÓN EN PÁGINAS -->
+
+<section class="screen hidden" id="invitation">
+  <main class="book">
+
+    <!-- PÁGINA 1 -->
+    <article class="page active">
+      <div class="eyebrow">Una noche para recordar</div>
+      <div class="ornament">✧ ✦ ✧</div>
+
+      <h1>¡Una noche<br>en familia!</h1>
+
+      <p>
+        Hay momentos que se vuelven especiales no por el lugar,
+        sino por las personas con quienes los compartimos.
+      </p>
+
+      <p>
+        Queremos invitarte a despedir juntos este año y recibir
+        con alegría todo lo bonito que traerá el 2027.
+      </p>
+
+      <div class="big-icon">✨</div>
+      <h3>Año Nuevo 2027</h3>
+      <div class="ornament">✧ ✦ ✧</div>
+    </article>
+
+    <!-- PÁGINA 2 -->
+    <article class="page">
+      <div class="eyebrow">Un año llega a su final</div>
+      <div class="big-icon">🌙</div>
+
+      <h2>Despidamos juntos<br>el año viejo</h2>
+
+      <p>
+        Un año está por terminar. Nos deja recuerdos, aprendizajes,
+        momentos felices y otros que nos hicieron más fuertes.
+      </p>
+
+      <p>
+        Es momento de agradecer por lo vivido, compartir sonrisas
+        y prepararnos para comenzar una nueva etapa.
+      </p>
+
+      <div class="ornament">✧ ✦ ✧</div>
+      <h3>¡Que lo mejor esté por venir!</h3>
+    </article>
+
+    <!-- PÁGINA 3 -->
+    <article class="page">
+      <div class="eyebrow">Nuestra reunión</div>
+      <div class="big-icon">🥂</div>
+
+      <h2>¡Nos reunimos!</h2>
+
+      <div class="info-card">
+        <p class="info-label">Fecha</p>
+        <p><span class="highlight">Jueves 31 de diciembre de 2026</span></p>
+
+        <p class="info-label" style="margin-top:14px">Recepción</p>
+        <p><span class="highlight">De 7:30 p. m. a 8:00 p. m.</span></p>
+
+        <p class="info-label" style="margin-top:14px">Lugar</p>
+        <p><span class="highlight">Asoc. de Viv. Valle del Mantaro</span></p>
+        <p><span class="highlight">Mz. L, Lote 05</span></p>
+      </div>
+
+      <p>
+        Los esperamos para compartir una noche llena de alegría,
+        unión y buenos momentos.
+      </p>
+
+      <h3>¡No faltes!</h3>
+    </article>
+
+    <!-- PÁGINA 4 -->
+    <article class="page">
+      <div class="eyebrow">Compartiremos juntos</div>
+      <div class="big-icon">🎲</div>
+
+      <h2>¡Que comiencen<br>los juegos!</h2>
+
+      <p>
+        Tendremos juegos y dinámicas para divertirnos,
+        reír y disfrutar entre todos.
+      </p>
+
+      <div class="info-card">
+        <p class="highlight">¡Habrá premios durante los juegos!</p>
+        <p>
+          Así que ven con muchas ganas de participar
+          y pasarla bien.
+        </p>
+      </div>
+
+      <p>
+        Recuerda llevar ropa cómoda para que puedas
+        moverte y disfrutar de cada actividad.
+      </p>
+
+      <h3>¡Lo importante es participar!</h3>
+    </article>
+
+    <!-- PÁGINA 5 -->
+    <article class="page">
+      <div class="eyebrow">Una sorpresa especial</div>
+      <div class="big-icon">🎁</div>
+
+      <h2>¡Llega el sorteo!</h2>
+
+      <p>
+        Y porque queremos que la noche tenga todavía más sorpresas,
+        también tendremos un sorteo especial entre los asistentes.
+      </p>
+
+      <div class="info-card">
+        <p class="highlight">¡CUATRO REGALOS!</p>
+        <p>
+          Cuatro sorpresas estarán esperando a sus afortunados ganadores.
+        </p>
+      </div>
+
+      <p>
+        ¿Quién sabe? Tal vez la suerte esté de tu lado.
+      </p>
+
+      <div class="ornament">✧ ✦ ✧</div>
+      <h3>¡Mucha suerte!</h3>
+    </article>
+
+    <!-- PÁGINA 6 -->
+    <article class="page">
+      <div class="eyebrow">El momento más esperado</div>
+      <div class="big-icon">🎆</div>
+
+      <h2>¡Llegó la medianoche!</h2>
+
+      <p>
+        Cuando el reloj marque las doce, dejaremos atrás
+        un año y abriremos las puertas a uno nuevo.
+      </p>
+
+      <p>
+        Será momento de abrazarnos, compartir nuestros mejores deseos
+        y recibir juntos el 2027.
+      </p>
+
+      <div class="info-card">
+        <p class="info-label">Cuenta regresiva para el 2027</p>
+
+        <div class="countdown">
+          <div class="time-box">
+            <strong id="days">00</strong>
+            <span>DÍAS</span>
+          </div>
+          <div class="time-box">
+            <strong id="hours">00</strong>
+            <span>HORAS</span>
+          </div>
+          <div class="time-box">
+            <strong id="minutes">00</strong>
+            <span>MINUTOS</span>
+          </div>
+          <div class="time-box">
+            <strong id="seconds">00</strong>
+            <span>SEGUNDOS</span>
+          </div>
+        </div>
+      </div>
+
+      <h1>¡Feliz Año Nuevo 2027!</h1>
+    </article>
+
+    <!-- PÁGINA 7 -->
+    <article class="page">
+      <div class="eyebrow">Un momento para compartir</div>
+      <div class="big-icon">☕</div>
+
+      <h2>¡Una chocolatada<br>para terminar!</h2>
+
+      <p>
+        Después de recibir juntos el Año Nuevo,
+        compartiremos una deliciosa chocolatada
+        acompañada de nuestro tradicional panetón.
+      </p>
+
+      <p>
+        Un momento para seguir conversando,
+        disfrutar de la compañía y comenzar
+        el 2027 con el corazón contento.
+      </p>
+
+      <div class="ornament">✧ ✦ ✧</div>
+      <h3>¡Que no falten la alegría y los buenos momentos!</h3>
+    </article>
+
+    <!-- PÁGINA 8 -->
+    <article class="page">
+      <div class="eyebrow">Con cariño, para nuestra familia</div>
+      <div class="ornament">✧ ✦ ✧</div>
+
+      <h2>¡Te esperamos!</h2>
+
+      <p>
+        Lo más importante de esta noche no serán los regalos,
+        los juegos ni la comida, sino poder compartirla
+        con las personas que queremos.
+      </p>
+
+      <p>
+        Tu presencia hará que esta celebración sea todavía
+        más especial.
+      </p>
+
+      <div class="big-icon">❤️</div>
+
+      <h3>¡Celebremos juntos la llegada del 2027!</h3>
+
+      <div class="info-card">
+        <p class="highlight">Confirma tu asistencia</p>
+        <p>
+          Nos encantará saber que podremos contar contigo.
+        </p>
+
+        <div class="whatsapp-buttons">
+          <a
+            class="whatsapp-button"
+            href="https://wa.me/51967167856?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20celebraci%C3%B3n%20familiar%20de%20A%C3%B1o%20Nuevo%202027.%20%C2%A1Nos%20vemos!"
+            target="_blank"
+            rel="noopener noreferrer">
+            Confirmar al primer número
+          </a>
+
+          <a
+            class="whatsapp-button"
+            href="https://wa.me/51991588752?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20a%20la%20celebraci%C3%B3n%20familiar%20de%20A%C3%B1o%20Nuevo%202027.%20%C2%A1Nos%20vemos!"
+            target="_blank"
+            rel="noopener noreferrer">
+            Confirmar al segundo número
+          </a>
+        </div>
+      </div>
+
+      <p style="font-family:'Cinzel',serif;color:var(--gold)">
+        Con cariño, Familia Alvitrez Lulo.
+      </p>
+    </article>
+
+    <!-- CONTROLES -->
+    <div class="navigation">
+      <button class="nav-button" id="previous"
+        onclick="changePage(-1)" disabled>
+        ← Anterior
+      </button>
+
+      <div class="page-number" id="pageNumber">Página 1 de 8</div>
+
+      <button class="nav-button" id="next"
+        onclick="changePage(1)">
+        Siguiente →
+      </button>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="footer">AÑO NUEVO · 2027 · EN FAMILIA</div>
+
+  </main>
+</section>
+
+<script>
+
+/* ABRIR EL SOBRE */
+
+function openEnvelope() {
+  document.getElementById("envelope").classList.add("open");
+}
+
+function openInvitation() {
+  document.getElementById("envelope").classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("intro").classList.add("hidden");
+    document.getElementById("invitation").classList.remove("hidden");
+    startFireworks();
+  }, 500);
+}
+
+
+/* NAVEGACIÓN ENTRE PÁGINAS */
+
+let currentPage = 0;
+
+const pages = document.querySelectorAll(".page");
+const totalPages = pages.length;
+
+function showPage(index) {
+  pages.forEach((page, i) => {
+    page.classList.toggle("active", i === index);
+  });
+
+  document.getElementById("previous").disabled = index === 0;
+  document.getElementById("next").disabled = index === totalPages - 1;
+
+  document.getElementById("pageNumber").textContent =
+    `Página ${index + 1} de ${totalPages}`;
+
+  document.getElementById("progressBar").style.width =
+    `${((index + 1) / totalPages) * 100}%`;
+}
+
+function changePage(direction) {
+  currentPage += direction;
+
+  if (currentPage < 0) currentPage = 0;
+  if (currentPage >= totalPages) currentPage = totalPages - 1;
+
+  showPage(currentPage);
+}
+
+showPage(currentPage);
+
+
+/* MÚSICA AMBIENTAL ORIGINAL */
+
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+const melody = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23,
+  261.63, 329.63, 392.00, 523.25,
+  440.00, 392.00, 329.63, 293.66
+];
+
+function playNote(frequency) {
+  if (!audioContext || audioContext.state !== "running") return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.045, audioContext.currentTime + 0.08
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audioContext.currentTime + 1.1
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 1.15);
+}
+
+function toggleMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (!audioContext) {
+    audioContext = new (
+      window.AudioContext || window.webkitAudioContext
+    )();
+  }
+
+  if (!musicPlaying) {
+    audioContext.resume();
+    musicPlaying = true;
+
+    playNote(melody[noteIndex]);
+    noteIndex = (noteIndex + 1) % melody.length;
+
+    musicTimer = setInterval(() => {
+      playNote(melody[noteIndex]);
+      noteIndex = (noteIndex + 1) % melody.length;
+    }, 850);
+
+    button.textContent = "♫ Pausar música";
+  } else {
+    clearInterval(musicTimer);
+    musicPlaying = false;
+    button.textContent = "♫ Activar música";
+  }
+}
+
+
+/* CUENTA REGRESIVA */
+
+const newYearDate = new Date("2027-01-01T00:00:00-05:00");
+
+function updateCountdown() {
+  const now = new Date();
+  const difference = newYearDate - now;
+
+  if (difference <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    return;
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+/* FUEGOS ARTIFICIALES */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createFirework(x, y) {
+  const colors = [
+    "#ffe8a8",
+    "#e8c77a",
+    "#ffffff",
+    "#e9a9a9"
+  ];
+
+  for (let i = 0; i < 45; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 3 + 1;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      color: colors[
+        Math.floor(Math.random() * colors.length)
+      ]
+    });
+  }
+}
+
+function animateFireworks() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((particle, index) => {
+    particle.x += particle.vx;
+    particle.y += particle.vy;
+    particle.vy += 0.025;
+    particle.life -= 0.012;
+
+    ctx.globalAlpha = Math.max(particle.life, 0);
+    ctx.fillStyle = particle.color;
+
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (particle.life <= 0) {
+      particles.splice(index, 1);
+    }
+  });
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+let fireworksStarted = false;
+
+function startFireworks() {
+  if (fireworksStarted) return;
+  fireworksStarted = true;
+
+  setInterval(() => {
+    if (document.hidden) return;
+
+    createFirework(
+      Math.random() * canvas.width,
+      Math.random() * canvas.height * 0.55
+    );
+  }, 1500);
+}
+
+</script>
+
+</body>
+</html>
