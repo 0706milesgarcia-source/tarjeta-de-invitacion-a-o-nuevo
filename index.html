@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -621,7 +620,36 @@ h1, h2, h3 {
       <h3>¡No faltes!</h3>
     </article>
 
-    <!-- PÁGINA 4 -->
+    <!-- PÁGINA 4: CENA -->
+    <article class="page">
+      <div class="eyebrow">Una cena para compartir</div>
+      <div class="big-icon">🍗</div>
+
+      <h2>¡A la mesa<br>en familia!</h2>
+
+      <p>
+        Y porque una noche especial también se disfruta alrededor
+        de una buena mesa, compartiremos una deliciosa cena.
+      </p>
+
+      <div class="info-card">
+        <p class="highlight">¡Habrá un rico pavo para disfrutar!</p>
+        <p>
+          Preparado para esta ocasión y acompañado de la alegría
+          de estar juntos, conversar y compartir en familia.
+        </p>
+      </div>
+
+      <p>
+        ¡Esperamos que vengas con mucho apetito y ganas
+        de disfrutar de esta noche!
+      </p>
+
+      <div class="ornament">✧ ✦ ✧</div>
+      <h3>¡Buen provecho!</h3>
+    </article>
+
+    <!-- PÁGINA 5 -->
     <article class="page">
       <div class="eyebrow">Compartiremos juntos</div>
       <div class="big-icon">🎲</div>
@@ -649,7 +677,7 @@ h1, h2, h3 {
       <h3>¡Lo importante es participar!</h3>
     </article>
 
-    <!-- PÁGINA 5 -->
+    <!-- PÁGINA 6 -->
     <article class="page">
       <div class="eyebrow">Una sorpresa especial</div>
       <div class="big-icon">🎁</div>
@@ -676,7 +704,7 @@ h1, h2, h3 {
       <h3>¡Mucha suerte!</h3>
     </article>
 
-    <!-- PÁGINA 6 -->
+    <!-- PÁGINA 7 -->
     <article class="page">
       <div class="eyebrow">El momento más esperado</div>
       <div class="big-icon">🎆</div>
@@ -719,7 +747,7 @@ h1, h2, h3 {
       <h1>¡Feliz Año Nuevo 2027!</h1>
     </article>
 
-    <!-- PÁGINA 7 -->
+    <!-- PÁGINA 8 -->
     <article class="page">
       <div class="eyebrow">Un momento para compartir</div>
       <div class="big-icon">☕</div>
@@ -742,7 +770,7 @@ h1, h2, h3 {
       <h3>¡Que no falten la alegría y los buenos momentos!</h3>
     </article>
 
-    <!-- PÁGINA 8 -->
+    <!-- PÁGINA 9 -->
     <article class="page">
       <div class="eyebrow">Con cariño, para nuestra familia</div>
       <div class="ornament">✧ ✦ ✧</div>
@@ -801,7 +829,7 @@ h1, h2, h3 {
         ← Anterior
       </button>
 
-      <div class="page-number" id="pageNumber">Página 1 de 8</div>
+      <div class="page-number" id="pageNumber">Página 1 de 9</div>
 
       <button class="nav-button" id="next"
         onclick="changePage(1)">
@@ -871,42 +899,112 @@ function changePage(direction) {
 showPage(currentPage);
 
 
-/* MÚSICA AMBIENTAL ORIGINAL */
+/* MÚSICA FESTIVA ORIGINAL: RITMO ALEGRE Y DINÁMICO */
 
 let audioContext;
 let musicPlaying = false;
 let musicTimer;
-let noteIndex = 0;
+let musicStep = 0;
 
-const melody = [
-  261.63, 329.63, 392.00, 329.63,
-  293.66, 349.23, 440.00, 349.23,
-  261.63, 329.63, 392.00, 523.25,
-  440.00, 392.00, 329.63, 293.66
+const tempo = 120;
+const stepDuration = (60 / tempo) * 500; // corcheas: 250 ms
+const bassNotes = [110.00, 110.00, 146.83, 146.83, 130.81, 130.81, 98.00, 98.00];
+const melodyNotes = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 698.46,
+  523.25, 659.25, 783.99, 1046.50,
+  880.00, 783.99, 659.25, 587.33
 ];
 
-function playNote(frequency) {
+function playTone(frequency, duration, type, volume, when = 0) {
   if (!audioContext || audioContext.state !== "running") return;
 
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
+  const startAt = audioContext.currentTime + when;
 
-  oscillator.type = "sine";
-  oscillator.frequency.value = frequency;
-
-  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(
-    0.045, audioContext.currentTime + 0.08
-  );
-  gain.gain.exponentialRampToValueAtTime(
-    0.0001, audioContext.currentTime + 1.1
-  );
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, startAt);
+  gain.gain.setValueAtTime(0.0001, startAt);
+  gain.gain.exponentialRampToValueAtTime(volume, startAt + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
   oscillator.connect(gain);
   gain.connect(audioContext.destination);
+  oscillator.start(startAt);
+  oscillator.stop(startAt + duration + 0.03);
+}
 
-  oscillator.start();
-  oscillator.stop(audioContext.currentTime + 1.15);
+function playKick() {
+  if (!audioContext || audioContext.state !== "running") return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const now = audioContext.currentTime;
+
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(140, now);
+  oscillator.frequency.exponentialRampToValueAtTime(48, now + 0.13);
+  gain.gain.setValueAtTime(0.32, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start(now);
+  oscillator.stop(now + 0.18);
+}
+
+function playNoise(duration, volume, filterFrequency) {
+  if (!audioContext || audioContext.state !== "running") return;
+
+  const bufferSize = Math.floor(audioContext.sampleRate * duration);
+  const buffer = audioContext.createBuffer(1, bufferSize, audioContext.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = Math.random() * 2 - 1;
+  }
+
+  const noise = audioContext.createBufferSource();
+  const filter = audioContext.createBiquadFilter();
+  const gain = audioContext.createGain();
+  const now = audioContext.currentTime;
+
+  noise.buffer = buffer;
+  filter.type = "highpass";
+  filter.frequency.value = filterFrequency;
+  gain.gain.setValueAtTime(volume, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+  noise.connect(filter);
+  filter.connect(gain);
+  gain.connect(audioContext.destination);
+  noise.start(now);
+  noise.stop(now + duration);
+}
+
+function playBeat() {
+  if (!audioContext || audioContext.state !== "running") return;
+
+  const step = musicStep % 16;
+
+  // Bombo y caja: una base bailable en cuatro tiempos.
+  if (step === 0 || step === 8) playKick();
+  if (step === 4 || step === 12) playNoise(0.16, 0.13, 1200);
+
+  // Pandereta/hi-hat suave para dar movimiento.
+  if (step % 2 === 0) playNoise(0.045, 0.035, 6500);
+
+  // Bajo y melodía alegre.
+  if (step % 2 === 0) {
+    const bassIndex = Math.floor(step / 2);
+    playTone(bassNotes[bassIndex], 0.19, "triangle", 0.10);
+  }
+
+  if (step % 2 === 0) {
+    playTone(melodyNotes[step], 0.22, "square", 0.045);
+  }
+
+  musicStep = (musicStep + 1) % 16;
 }
 
 function toggleMusic() {
@@ -919,18 +1017,14 @@ function toggleMusic() {
   }
 
   if (!musicPlaying) {
-    audioContext.resume();
-    musicPlaying = true;
-
-    playNote(melody[noteIndex]);
-    noteIndex = (noteIndex + 1) % melody.length;
-
-    musicTimer = setInterval(() => {
-      playNote(melody[noteIndex]);
-      noteIndex = (noteIndex + 1) % melody.length;
-    }, 850);
-
-    button.textContent = "♫ Pausar música";
+    audioContext.resume().then(() => {
+      if (musicPlaying) return;
+      musicPlaying = true;
+      musicStep = 0;
+      playBeat();
+      musicTimer = setInterval(playBeat, stepDuration);
+      button.textContent = "♫ Pausar música";
+    });
   } else {
     clearInterval(musicTimer);
     musicPlaying = false;
